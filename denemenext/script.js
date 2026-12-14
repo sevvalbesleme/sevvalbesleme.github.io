@@ -323,10 +323,11 @@ document.getElementById("mapCanvas").addEventListener("keydown", event => {
   const stopRain = () => {
     if (!audioContext || !active) return;
     const master = rainNodes[2];
+    const sourcesToStop = rainNodes.slice(0, 2);
     master.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.18);
     window.setTimeout(() => {
-      rainNodes.slice(0, 2).forEach(node => { try { node.stop(); } catch (_) {} });
-      rainNodes = [];
+      sourcesToStop.forEach(node => { try { node.stop(); } catch (_) {} });
+      try { master.disconnect(); } catch (_) {}
     }, 900);
     active = false;
     toggle.setAttribute("aria-pressed", "false");
