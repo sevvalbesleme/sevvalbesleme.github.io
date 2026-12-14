@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
 
 :root {
@@ -402,7 +403,6 @@ body{background:var(--tns-paper);color:#19184f}
 
 
 /* BRAND SYSTEM — Moodboard Palette 2 / Bebas Neue + Neue Montreal */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 @font-face{font-family:"Neue Montreal";src:local("Neue Montreal"),local("NeueMontreal-Regular");font-style:normal;font-weight:400;font-display:swap}
 :root{
  --tns-blue:#1A00A9;--tns-orange:#FF5E33;--tns-cream:#EFE7D3;
