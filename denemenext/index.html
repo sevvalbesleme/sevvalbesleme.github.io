@@ -28,33 +28,50 @@
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> İZMİR · YAĞMUR · GÜNLÜK YAŞAM</p>
-        <h1>Bir sonraki<br /><em>adımını</em> düşün.</h1>
-        <p class="hero-description">Yağmurun sokakta bıraktığı izleri, insanların günlük rotalarını ve kentte güvende hissetme hâlini birlikte keşfediyoruz.</p>
+    <section class="hero rain-hero" id="top">
+      <canvas class="rain-canvas" id="rainCanvas" aria-hidden="true"></canvas>
+      <div class="hero-copy rain-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> İZMİR · BORNOVA · YAĞMURUN YOLCULUĞU</p>
+        <h1>YAĞMUR<br>YAĞDI.<br><em>PEKİ, YA SONRA?</em></h1>
+        <p class="hero-description">Bir damla yere düştüğünde hikâyesi bitmez. Şehrin yüzeyinde ilerler, birikir, toprağa sızar ya da yolunu arar.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#map">Haritayı keşfet <span>↗</span></a>
-          <a class="text-link" href="#story">Projenin hikâyesi <span>↓</span></a>
+          <a class="button button-primary" href="#journey">Suyun yolunu izle <span>↓</span></a>
+          <a class="text-link" href="#story">Projeyi keşfet <span>↘</span></a>
         </div>
-        <div class="hero-note"><span class="note-icon">✳</span><span>Her sokak bir hikâye.<br /><strong>Her adım bir gözlem.</strong></span></div>
+        <div class="hero-note"><span class="note-icon">✳</span><span>Her damlanın bir rotası var.<br><strong>Sen hiç takip ettin mi?</strong></span></div>
       </div>
-      <div class="hero-art" aria-label="Yağmur sonrası İzmir sokaklarını temsil eden illüstrasyon" role="img">
-        <div class="art-sun"></div>
-        <div class="art-label label-top">YAĞMURUN İZİ <span>01</span></div>
-        <div class="street street-one"></div><div class="street street-two"></div><div class="street street-three"></div>
-        <div class="building building-a"><i></i><i></i><i></i><i></i></div>
-        <div class="building building-b"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="building building-c"><i></i><i></i><i></i><i></i></div>
-        <div class="water water-one"></div><div class="water water-two"></div>
-        <div class="route-line"></div>
-        <button class="art-pin pin-one" aria-label="Gözlem noktası: biriken su">1</button>
-        <button class="art-pin pin-two" aria-label="Gözlem noktası: yaya rotası">2</button>
-        <div class="art-label label-bottom">ALSANCAK / İZMİR <span>38°25'N</span></div>
-        <div class="art-stamp">WALK<br />WITH<br /><b>CARE</b></div>
+      <div class="rain-scene" aria-label="Yağmur altında Bornova sokakları, şemsiye tutan bir kişi ve su birikintisi">
+        <div class="scene-cloud"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="scene-rain" aria-hidden="true"></div>
+        <div class="scene-sunline"></div>
+        <div class="scene-building building-left"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+        <div class="scene-building building-right"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+        <div class="scene-tree"><i></i><b></b></div>
+        <div class="scene-sidewalk"></div>
+        <div class="scene-person"><div class="person-umbrella"></div><div class="person-head"></div><div class="person-body"></div><div class="person-leg leg-a"></div><div class="person-leg leg-b"></div></div>
+        <div class="scene-puddle"><span></span><span></span><span></span></div>
+        <div class="scene-waterline"></div>
+        <div class="scene-ground"><div class="soil-layer"></div><div class="stone stone-a"></div><div class="stone stone-b"></div><div class="stone stone-c"></div><div class="root root-a"></div><div class="root root-b"></div><div class="root root-c"></div><div class="water-vein"></div></div>
+        <div class="scene-caption">BORNOVA / İZMİR <span>38°27'N · 27°13'E</span></div>
+        <div class="rain-counter"><span class="counter-dot"></span> YAĞIŞ DEVAM EDİYOR</div>
       </div>
+      <div class="hero-bottomline"><span>01 — YAĞMURUN YOLCULUĞU</span><a href="#journey">AŞAĞI KAYDIR <b>↓</b></a></div>
+      <div class="hero-water-fill" aria-hidden="true"></div>
     </section>
-
+    <section class="journey-section" id="journey">
+      <div class="journey-top"><span>02 / YÜZEYİN ALTINDA</span><span>SCROLL TO EXPLORE ↓</span></div>
+      <div class="journey-copy"><p class="section-kicker">BİR DAMLANIN HİKÂYESİ</p><h2>Yol burada<br><em>bitmiyor.</em></h2><p>Betonun altında başka bir dünya var. Yağmur suyu bazen toprağa karışır, bazen yüzeyde akıp gider. Şimdi aşağı in ve suyun izini takip et.</p></div>
+      <div class="journey-layers">
+        <div class="layer-label label-asphalt"><span>01</span> KENT YÜZEYİ</div>
+        <div class="layer-label label-soil"><span>02</span> TOPRAĞA SIZMA</div>
+        <div class="layer-label label-ground"><span>03</span> YERALTI SUYU</div>
+        <div class="journey-rain-drop drop-one"></div><div class="journey-rain-drop drop-two"></div><div class="journey-rain-drop drop-three"></div>
+        <div class="journey-soil"><div class="soil-grain grain-a"></div><div class="soil-grain grain-b"></div><div class="soil-grain grain-c"></div><div class="soil-root"></div><div class="soil-stream"></div></div>
+        <div class="journey-groundwater"><div class="ground-wave"></div><div class="ground-wave wave-two"></div></div>
+        <div class="journey-drain"><span></span></div>
+      </div>
+      <div class="journey-footnote"><span>✳</span> HER YÜZEY AYNI DEĞİL. HER DAMLA AYNI YOLU İZLEMİYOR.</div>
+    </section>
     <section class="ticker" aria-label="Proje mesajı">
       <div>YAĞMUR BEREKET OLSUN, FELAKET DEĞİL <span>✳</span> RAIN SHOULD BE MOVEMENT, NOT A FLOOD <span>✳</span> SOKAĞI BİRLİKTE OKUYALIM <span>✳</span></div>
     </section>
