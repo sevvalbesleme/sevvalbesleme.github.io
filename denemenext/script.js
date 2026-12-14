@@ -184,3 +184,65 @@ document.getElementById("mapCanvas").addEventListener("keydown", event => {
     else if (!document.hidden && !reducedMotion) draw();
   });
 })();
+
+ 
+// Interactive puddle: pointer parallax, splash ripples, and scroll-linked water rise.
+(() => {
+  const stage = document.getElementById("puddleStage");
+  const water = document.getElementById("puddleWater");
+  const hero = document.querySelector(".puddle-hero");
+  const journey = document.querySelector(".journey-section");
+  if (!stage || !water || !hero) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!reduceMotion && window.matchMedia("(pointer:fine)").matches) {
+    stage.addEventListener("pointermove", event => {
+      const rect = stage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      water.style.setProperty("--tilt-x", (y * -5).toFixed(2) + "deg");
+      water.style.setProperty("--tilt-y", (x * 6).toFixed(2) + "deg");
+      water.style.transform = "rotate(-3deg) rotateX(calc(13deg + var(--tilt-x, 0deg))) rotateY(var(--tilt-y, 0deg))";
+    });
+    stage.addEventListener("pointerleave", () => {
+      water.style.transform = "";
+    });
+  }
+
+  stage.addEventListener("pointerdown", event => {
+    const rect = water.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    const ripple = document.createElement("span");
+    ripple.className = "puddle-ring user-ripple";
+    ripple.style.setProperty("--rx", x + "%");
+    ripple.style.setProperty("--ry", y + "%");
+    ripple.style.setProperty("--rw", "18%");
+    ripple.style.setProperty("--rh", "22%");
+    ripple.style.animationDuration = "1.8s";
+    water.appendChild(ripple);
+    window.setTimeout(() => ripple.remove(), 1900);
+  });
+
+  let scheduled = false;
+  const syncWater = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      const heroRect = hero.getBoundingClientRect();
+      const heroProgress = Math.max(0, Math.min(1, (window.innerHeight - heroRect.top) / (heroRect.height + window.innerHeight * .7)));
+      hero.style.setProperty("--puddle-scroll", heroProgress.toFixed(3));
+      const stageProgress = Math.max(0, Math.min(1, (window.innerHeight - heroRect.top) / (heroRect.height + window.innerHeight)));
+      water.style.setProperty("--water-rise", stageProgress.toFixed(3));
+      if (journey) {
+        const rect = journey.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (rect.height + window.innerHeight * .5)));
+        journey.style.setProperty("--journey-progress", progress.toFixed(3));
+      }
+      scheduled = false;
+    });
+  };
+  window.addEventListener("scroll", syncWater, {passive:true});
+  window.addEventListener("resize", syncWater, {passive:true});
+  syncWater();
+})();
