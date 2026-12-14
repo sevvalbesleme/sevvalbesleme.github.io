@@ -246,3 +246,104 @@ document.getElementById("mapCanvas").addEventListener("keydown", event => {
   window.addEventListener("resize", syncWater, {passive:true});
   syncWater();
 })();
+
+
+// Opt-in ambient rainfall sound. Audio is generated locally; no recording or request is needed.
+(() => {
+  const toggle = document.getElementById("rainSoundToggle");
+  if (!toggle) return;
+  let audioContext = null;
+  let rainNodes = [];
+  let active = false;
+
+  const makeNoise = (context, seconds, color) => {
+    const length = Math.floor(context.sampleRate * seconds);
+    const buffer = context.createBuffer(1, length, context.sampleRate);
+    const data = buffer.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < length; i++) {
+      const white = Math.random() * 2 - 1;
+      if (color === "brown") {
+        last = (last + 0.018 * white) / 1.018;
+        data[i] = last * 3.5;
+      } else {
+        data[i] = white;
+      }
+    }
+    return buffer;
+  };
+
+  const startRain = async () => {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) {
+      toggle.querySelector(".sound-label").textContent = "AUDIO UNAVAILABLE";
+      return;
+    }
+    audioContext = audioContext || new AudioCtx();
+    await audioContext.resume();
+
+    const master = audioContext.createGain();
+    master.gain.value = 0.0001;
+    master.connect(audioContext.destination);
+    const fade = master.gain;
+    fade.setTargetAtTime(0.22, audioContext.currentTime, 0.7);
+
+    const softRain = audioContext.createBufferSource();
+    softRain.buffer = makeNoise(audioContext, 3, "white");
+    softRain.loop = true;
+    const softHigh = audioContext.createBiquadFilter();
+    softHigh.type = "highpass";
+    softHigh.frequency.value = 520;
+    const softLow = audioContext.createBiquadFilter();
+    softLow.type = "lowpass";
+    softLow.frequency.value = 5200;
+    const softGain = audioContext.createGain();
+    softGain.gain.value = 0.18;
+    softRain.connect(softHigh).connect(softLow).connect(softGain).connect(master);
+    softRain.start();
+
+    const distantRain = audioContext.createBufferSource();
+    distantRain.buffer = makeNoise(audioContext, 4, "brown");
+    distantRain.loop = true;
+    const distantFilter = audioContext.createBiquadFilter();
+    distantFilter.type = "lowpass";
+    distantFilter.frequency.value = 380;
+    const distantGain = audioContext.createGain();
+    distantGain.gain.value = 0.48;
+    distantRain.connect(distantFilter).connect(distantGain).connect(master);
+    distantRain.start();
+
+    rainNodes = [softRain, distantRain, master];
+    active = true;
+    toggle.setAttribute("aria-pressed", "true");
+    toggle.setAttribute("aria-label", "Yağmur sesini kapat");
+    toggle.querySelector(".sound-label").textContent = "SOUND ON";
+  };
+
+  const stopRain = () => {
+    if (!audioContext || !active) return;
+    const master = rainNodes[2];
+    master.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.18);
+    window.setTimeout(() => {
+      rainNodes.slice(0, 2).forEach(node => { try { node.stop(); } catch (_) {} });
+      rainNodes = [];
+    }, 900);
+    active = false;
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.setAttribute("aria-label", "Yağmur sesini aç");
+    toggle.querySelector(".sound-label").textContent = "SOUND OFF";
+  };
+
+  toggle.addEventListener("click", async () => {
+    if (active) {
+      stopRain();
+      return;
+    }
+    try {
+      await startRain();
+    } catch (error) {
+      toggle.querySelector(".sound-label").textContent = "TRY AGAIN";
+      toggle.setAttribute("aria-pressed", "false");
+    }
+  });
+})();
