@@ -112,3 +112,75 @@ document.getElementById("mapCanvas").addEventListener("keydown", event => {
   if (event.key === "ArrowRight") showPlace(currentPlace + 1);
   if (event.key === "ArrowLeft") showPlace(currentPlace - 1);
 });
+
+
+// Animated rain canvas and scroll-linked water journey.
+(() => {
+  const canvas = document.getElementById("rainCanvas");
+  const hero = document.querySelector(".rain-hero");
+  const journey = document.querySelector(".journey-section");
+  if (!canvas || !hero) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width = 0, height = 0, drops = [], frame = 0;
+  const resize = () => {
+    const rect = hero.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width; height = rect.height;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drops = Array.from({length: Math.max(28, Math.floor(width / 10))}, () => ({
+      x: Math.random() * width, y: Math.random() * height,
+      length: 8 + Math.random() * 15, speed: 3 + Math.random() * 5,
+      opacity: .18 + Math.random() * .45
+    }));
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, width, height);
+    ctx.lineWidth = 1.15;
+    drops.forEach(drop => {
+      ctx.strokeStyle = "rgba(37,36,174," + drop.opacity + ")";
+      ctx.beginPath();
+      ctx.moveTo(drop.x, drop.y);
+      ctx.lineTo(drop.x - 3, drop.y + drop.length);
+      ctx.stroke();
+      drop.y += drop.speed;
+      drop.x -= .45;
+      if (drop.y > height || drop.x < -10) {
+        drop.y = -drop.length - Math.random() * 100;
+        drop.x = Math.random() * width;
+      }
+    });
+    if (!reducedMotion) frame = requestAnimationFrame(draw);
+  };
+  resize();
+  if (!reducedMotion) draw();
+  window.addEventListener("resize", resize, {passive:true});
+
+  let ticking = false;
+  const updateScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (rect.height + window.innerHeight * .65)));
+      hero.style.setProperty("--rain-progress", progress.toFixed(3));
+      if (journey) {
+        const j = journey.getBoundingClientRect();
+        const jp = Math.max(0, Math.min(1, (window.innerHeight - j.top) / (j.height + window.innerHeight)));
+        journey.style.setProperty("--journey-progress", jp.toFixed(3));
+      }
+      ticking = false;
+    });
+  };
+  window.addEventListener("scroll", updateScroll, {passive:true});
+  updateScroll();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && frame) cancelAnimationFrame(frame);
+    else if (!document.hidden && !reducedMotion) draw();
+  });
+})();
