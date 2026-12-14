@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 
 :root {
   --ink: #17343c;
@@ -399,3 +399,117 @@ body{background:var(--tns-paper);color:#19184f}
 }
 @media(max-width:390px){.puddle-hero-copy h1{font-size:39px}.puddle-stage{height:360px;min-height:360px}.puddle-note{display:none}}
 @media(prefers-reduced-motion:reduce){.puddle-water,.puddle-cloud,.puddle-ring,.puddle-drop,.puddle-rain{animation:none!important}}
+
+
+/* BRAND SYSTEM — Moodboard Palette 2 / Bebas Neue + Neue Montreal */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@font-face{font-family:"Neue Montreal";src:local("Neue Montreal"),local("NeueMontreal-Regular");font-style:normal;font-weight:400;font-display:swap}
+:root{
+ --tns-blue:#1A00A9;--tns-orange:#FF5E33;--tns-cream:#EFE7D3;
+ --tns-mist:#F2F5F4;--tns-green:#B7CF4F;--tns-charcoal:#25243a;
+ --ink:var(--tns-charcoal);--deep:var(--tns-blue);--paper:var(--tns-mist);
+ --blue:var(--tns-blue);--muted:#77758b;--line:#dedee8;
+}
+html{scroll-behavior:smooth}
+body{font-family:"Neue Montreal","Helvetica Neue",Arial,sans-serif;background:var(--tns-mist);color:var(--tns-charcoal)}
+h1,h2,h3,.section-kicker,.eyebrow,.main-nav,.brand,.puddle-hero-top,.puddle-hero-bottom,.puddle-note,.puddle-caption,.journey-top,.layer-label,.story-meta,.visual-caption,.map-topline,.map-foot,.mini-tag,.footer-bottom{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;letter-spacing:.045em}
+h1,h2{letter-spacing:.015em;font-weight:400}
+h1 em,h2 em{color:var(--tns-orange);font-style:normal}
+.site-header{background:rgba(242,245,244,.94);border-bottom:1px solid #1a00a91c}
+.brand{font-size:21px;color:var(--tns-blue);letter-spacing:.02em}
+.brand-mark{background:var(--tns-blue);border-radius:50%;width:35px;height:35px}
+.main-nav{font-size:17px;gap:30px;color:var(--tns-blue)}
+.nav-cta{background:var(--tns-blue);border-radius:100px;padding:12px 19px}
+.nav-cta:hover,.button-primary:hover{background:var(--tns-orange)}
+.button{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:17px;letter-spacing:.05em;border-radius:100px;padding:14px 23px}
+.button-primary{background:var(--tns-blue);box-shadow:none}
+.text-link{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:16px;color:var(--tns-blue);letter-spacing:.04em}
+.section-kicker,.eyebrow{font-size:15px;color:var(--tns-blue);letter-spacing:.08em}
+.puddle-hero{background:var(--tns-cream)!important;color:var(--tns-blue)}
+.puddle-hero-top{border-color:#1a00a925;color:var(--tns-blue);font-size:14px}
+.puddle-hero-copy h1{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:clamp(68px,9vw,132px);font-weight:400;line-height:.86;letter-spacing:.005em;color:var(--tns-blue);text-transform:uppercase}
+.puddle-hero-copy>p:not(.eyebrow){font-size:16px;line-height:1.7;color:#45435e;max-width:620px}
+.puddle-hero-copy .button{margin-top:24px}
+.puddle-stage{bottom:58px}
+.puddle-water{background:radial-gradient(ellipse at 28% 20%,#fff 0 2%,#a9b9ff 10%,#536de2 32%,#3420c2 67%,#1A00A9 100%);border-color:var(--tns-blue);box-shadow:inset 0 13px 22px #ffffff80,inset 0 -25px 35px #11117b99,0 12px 0 var(--tns-blue)}
+.puddle-depth{background:linear-gradient(90deg,#1A00A9,#7169db 45%,#1A00A9)}
+.puddle-cloud,.puddle-building{background-color:var(--tns-blue)}
+.puddle-building{background:#EFE7D3}
+.puddle-building i{background:var(--tns-blue)}
+.puddle-hero-bottom{font-size:14px;color:var(--tns-blue)}
+.puddle-hero-bottom a{color:var(--tns-blue)}
+.rain-status{color:var(--tns-blue)}
+.rain-status i{background:var(--tns-orange);box-shadow:0 0 0 5px #ff5e3320}
+.puddle-note{font-size:13px;color:var(--tns-blue)}
+.puddle-note span{background:var(--tns-orange)}
+.puddle-caption{font-size:13px;color:var(--tns-blue)}
+.journey-section{background:var(--tns-blue);color:#fff}
+.journey-top,.journey-copy h2,.layer-label,.journey-footnote{color:#fff}
+.journey-copy .section-kicker{color:var(--tns-green)}
+.journey-copy h2{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:clamp(64px,8vw,112px);line-height:.9}
+.journey-copy h2 em{color:var(--tns-orange)}
+.journey-copy>p:last-child{color:#e5e1ff;font-family:"Neue Montreal","Helvetica Neue",Arial,sans-serif}
+.journey-layers:before{background:repeating-linear-gradient(90deg,#151080 0 40px,#1A00A9 40px 44px);border-color:var(--tns-cream)}
+.journey-layers:after{background:radial-gradient(ellipse at 25% 40%,#d9cbb5 0 3px,transparent 4px),radial-gradient(ellipse at 70% 70%,#9b886c 0 5px,transparent 6px),repeating-linear-gradient(12deg,#c8b99f 0 20px,#b9a88f 20px 22px)}
+.layer-label span{background:var(--tns-orange);color:#fff}
+.journey-groundwater{background:linear-gradient(180deg,#8ea5f2,#1A00A9 55%,#100078)}
+.journey-footnote{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:14px;letter-spacing:.08em}
+.ticker{background:var(--tns-orange);color:#fff;font-family:"Bebas Neue","Arial Narrow",sans-serif;letter-spacing:.06em}
+.intro,.explore,.stories{color:var(--tns-blue)}
+.intro h2,.section-heading h2,.contribute-copy h2{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;letter-spacing:0;line-height:.92;text-transform:uppercase;font-size:clamp(58px,7vw,96px);color:var(--tns-blue)}
+.intro h2 em,.section-heading h2 em,.contribute-copy h2 em{color:var(--tns-orange)}
+.intro-text,.section-heading>p,.story-content p,.contribute-copy>p{font-family:"Neue Montreal","Helvetica Neue",Arial,sans-serif;color:#545269;line-height:1.8}
+.explore .section-kicker,.stories .section-kicker{color:var(--tns-blue)}
+.map-panel,.observation-card,.story-card,.contribute-panel{border-radius:3px;box-shadow:none;border:1px solid #1a00a91c}
+.map-panel{background:var(--tns-cream)}
+.map-topline{color:var(--tns-blue)}
+.map-canvas{background:#e5e8e6}
+.map-marker{background:var(--tns-blue);border:3px solid var(--tns-mist)}
+.map-marker.active{background:var(--tns-orange)}
+.observation-card{background:var(--tns-blue);color:#fff}
+.observation-card h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:42px;font-weight:400}
+.observation-card p,.observation-meta{font-family:"Neue Montreal","Helvetica Neue",Arial,sans-serif;color:#eeebff}
+.card-number{color:var(--tns-green)}
+.card-pagination button{background:var(--tns-orange);color:#fff}
+.story-card{background:var(--tns-cream);overflow:hidden}
+.story-visual{border-radius:0}
+.visual-shop,.visual-walk,.visual-city{background-color:var(--tns-blue)}
+.story-content{padding:26px}
+.story-meta{color:var(--tns-orange);font-size:15px}
+.story-content h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:30px;line-height:1.05;color:var(--tns-blue);font-weight:400}
+.story-content p{font-size:14px}
+.story-link{font-family:"Bebas Neue","Arial Narrow",sans-serif;color:var(--tns-blue);font-size:17px}
+.story-controls input,.story-controls select,.observation-form input,.observation-form textarea,.observation-form select{font-family:"Neue Montreal","Helvetica Neue",Arial,sans-serif;border:1px solid #1a00a933;border-radius:2px;background:#fff}
+.contribute-panel{background:var(--tns-cream);border:0}
+.contribute-copy h2{color:var(--tns-blue)}
+.contribute-copy>p{color:#545269}
+.observation-form label{font-family:"Bebas Neue","Arial Narrow",sans-serif;color:var(--tns-blue);font-size:18px;letter-spacing:.03em}
+.observation-form input,.observation-form textarea,.observation-form select{font-family:"Neue Montreal","Helvetica Neue",Arial,sans-serif}
+.privacy-note,.form-feedback{font-family:"Neue Montreal","Helvetica Neue",Arial,sans-serif}
+.site-footer{background:var(--tns-blue);color:#fff}
+.brand-footer{color:#fff}
+.brand-footer .brand-mark{background:var(--tns-orange)}
+.site-footer>p{font-family:"Neue Montreal","Helvetica Neue",Arial,sans-serif;color:#e7e3ff}
+.footer-bottom{border-color:#ffffff30;color:#e7e3ff}
+.footer-bottom a{color:var(--tns-green)}
+/* Sound toggle: opt-in only; browsers do not autoplay audio. */
+.rain-sound-toggle{display:inline-flex;align-items:center;gap:9px;border:1px solid #1a00a944;border-radius:100px;background:transparent;color:var(--tns-blue);padding:9px 13px;font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:14px;letter-spacing:.06em;cursor:pointer}
+.rain-sound-toggle:hover,.rain-sound-toggle[aria-pressed="true"]{background:var(--tns-blue);color:#fff}
+.sound-icon{font-size:16px}
+.sound-bars{height:14px;display:flex;align-items:center;gap:2px}
+.sound-bars i{display:block;width:2px;height:4px;background:currentColor;border-radius:2px}
+.rain-sound-toggle[aria-pressed="true"] .sound-bars i{animation:sound-wave .65s ease-in-out infinite alternate}
+.sound-bars i:nth-child(2){animation-delay:.15s}.sound-bars i:nth-child(3){animation-delay:.3s}.sound-bars i:nth-child(4){animation-delay:.45s}
+@keyframes sound-wave{to{height:13px}}
+/* Soft rain texture continues while exploring the page. */
+body:after{content:"";position:fixed;z-index:14;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(108deg,transparent 0 48%,#1A00A9 49% 50%,transparent 51%);background-size:58px 86px;animation:page-rain .72s linear infinite;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+@keyframes page-rain{to{background-position:0 86px}}
+.hero-grain{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.13;background-image:radial-gradient(#1A00A9 0.55px,transparent .55px);background-size:5px 5px;mix-blend-mode:multiply}
+@media(max-width:760px){
+ .rain-sound-toggle{margin-left:auto;margin-right:10px;padding:8px 10px;font-size:12px}
+ .sound-label{display:none}
+ .puddle-hero-copy h1{font-size:clamp(54px,14vw,82px)}
+ .puddle-hero-copy>p:not(.eyebrow){font-size:14px}
+ .intro h2,.section-heading h2,.contribute-copy h2{font-size:60px}
+}
+@media(prefers-reduced-motion:reduce){body:after,.sound-bars i{animation:none!important}}
